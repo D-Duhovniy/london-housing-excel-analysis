@@ -7,18 +7,20 @@ The files are copies: the source of truth is the workbook. When a query changes 
 
 ```
 Settings (named cells)
-  p_RawFolder   p_StartDate   p_EndDate   p_MinPrice
-       │             │            │            │
-       ▼             └────────────┼────────────┘
-  stg_sales ◄── fx_LoadPricePaidFile          │
-       │                                      │
-       ▼                                      │
-  int_sales_flagged ◄─────────────────────────┘
-       │            (one dq_reason per row)
-       ├──────────────────┐
-       ▼                  ▼
-  fact_sales         chk_monthly ──► Checks sheet
-  (included rows)    (counts by month and dq_reason)
+  p_RawFolder ──► p_RefFolder ──► dim_borough (data/reference/dim_borough.csv)
+  p_StartDate, p_EndDate ───────► dim_date
+  p_MinPrice
+
+  stg_sales ◄── fx_LoadPricePaidFile
+       │
+       ▼
+  int_sales_flagged (one dq_reason per row)
+       │
+       ├──► fact_sales ───────► Data Model
+       ├──► chk_monthly ──────► Checks sheet
+       └──► chk_duplicates ───► Checks sheet (manual refresh only)
+
+  dim_property_type, dim_new_build, dim_tenure (typed in M) ──► Data Model
 ```
 
 ## Queries
@@ -26,13 +28,19 @@ Settings (named cells)
 | Query | Type | What it does | Load to |
 |---|---|---|---|
 | `p_RawFolder` | Parameter | Raw data folder path | Connection only |
+| `p_RefFolder` | Parameter | Reference data folder, built from `p_RawFolder` | Connection only |
 | `p_StartDate`, `p_EndDate` | Parameter | Analysis period | Connection only |
 | `p_MinPrice` | Parameter | Minimum plausible market price | Connection only |
 | `fx_LoadPricePaidFile` | Function | Reads one CSV, names the columns, keeps London rows and the needed columns | Connection only |
 | `stg_sales` | Staging | Combines all yearly files, sets data types | Connection only |
 | `int_sales_flagged` | Intermediate | Adds `dq_reason` to every row: why it is excluded, or "Included" | Connection only |
-| `fact_sales` | Fact | Included rows only, postcode district, unused columns removed | Connection only (Data Model from Day 4) |
+| `fact_sales` | Fact | Included rows only, postcode district, unused columns removed | Data Model |
+| `dim_borough` | Dimension | 33 boroughs: name, ONS code, Inner/Outer London | Data Model |
+| `dim_property_type` | Dimension | Property type names, House / Flat group | Data Model |
+| `dim_new_build`, `dim_tenure` | Dimension | Code decoding | Data Model |
+| `dim_date` | Dimension | Calendar, full years 2016 to 2026 | Data Model (marked as Date Table) |
 | `chk_monthly` | Check | Row counts by month, category, record status and dq reason | Table on `Checks` sheet |
+| `chk_duplicates` | Check | Duplicate `transaction_id` among included rows | Table on `Checks` sheet, not in Refresh All |
 
 ## Flag first, filter after
 
