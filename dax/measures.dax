@@ -1,0 +1,29 @@
+// DAX measures in the Data Model
+// Created in Excel: Power Pivot > Measures > New Measure
+// All measures live in the fact_sales table.
+
+// ---------------------------------------------------------------
+// Base measures (Day 4)
+// ---------------------------------------------------------------
+
+// Number of included sales in the current filter context
+Sales Count :=
+COUNTROWS ( fact_sales )
+
+// ---------------------------------------------------------------
+// Model checks (Day 4). Shown on the Checks sheet with CUBEVALUE.
+// ---------------------------------------------------------------
+
+// Sales whose district has no match in dim_borough. Must be 0.
+// RELATED looks up the borough row for each sale; blank = no match.
+// "+ 0" turns BLANK (empty result) into 0, so the check never passes on an empty cell.
+Unmatched Borough Rows :=
+COUNTROWS (
+    FILTER ( fact_sales, ISBLANK ( RELATED ( dim_borough[ons_code] ) ) )
+) + 0
+
+// Sales whose date has no match in dim_date. Must be 0.
+Unmatched Date Rows :=
+COUNTROWS (
+    FILTER ( fact_sales, ISBLANK ( RELATED ( dim_date[year] ) ) )
+) + 0
