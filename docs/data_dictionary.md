@@ -56,14 +56,13 @@ ONS earnings data by borough. Documented when added.
 | Category B share in London | 15.7% |
 | `record_status` values | `A` only |
 
-## fact_sales (cleaned table, Day 3)
+## fact_sales (cleaned table, Day 3, updated Day 4)
 
 One row per included sale. Built by `fact_sales` in Power Query.
 
 | Column | Type | Note |
 |---|---|---|
 | `source_file` | Text | Yearly file the row came from (lineage) |
-| `transaction_id` | Text | Unique sale ID |
 | `price` | Whole number | £, at least `p_MinPrice` |
 | `transfer_date` | Date | Between `p_StartDate` and `p_EndDate` |
 | `property_type` | Text | `D`, `S`, `T`, `F` (no `O`) |
@@ -73,3 +72,17 @@ One row per included sale. Built by `fact_sales` in Power Query.
 | `postcode_district` | Text | Outward part of the postcode, e.g. `SW1A`. Blank if the postcode is missing |
 
 Rows removed and why: [data_quality_log.md](data_quality_log.md)
+
+`transaction_id` is not in `fact_sales` from Day 4 (D-22). The duplicate check uses `chk_duplicates`.
+
+## Dimension tables (Day 4)
+
+| Table | Key | Other columns | Rows | Source |
+|---|---|---|---|---|
+| `dim_borough` | `district` | `borough_name`, `ons_code`, `inner_outer` | 33 | `data/reference/dim_borough.csv` |
+| `dim_property_type` | `property_type` | `property_type_name`, `property_group` (House / Flat), `sort_order` | 4 | Typed in M |
+| `dim_new_build` | `is_new_build` | `new_build_name` | 2 | Typed in M |
+| `dim_tenure` | `tenure` | `tenure_name` | 2 | Typed in M |
+| `dim_date` | `date` | `year`, `quarter`, `month_num`, `month_name`, `month_start`, `year_month`, `is_in_period` | 4,018 | Generated in M |
+
+Model diagram: [dax/README.md](../dax/README.md)

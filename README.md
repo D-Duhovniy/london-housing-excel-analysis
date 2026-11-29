@@ -3,7 +3,7 @@
 Analysis of residential property sales in London using HM Land Registry Price Paid Data.
 Built in Excel only: Power Query for ETL, Data Model (Power Pivot) with DAX measures, modern formulas (XLOOKUP, LET, dynamic arrays), what-if analysis and an interactive dashboard.
 
-> Status: **in progress** (Day 3 of 10). See the [progress log](#progress-log) below.
+> Status: **in progress** (Day 4 of 10). See the [progress log](#progress-log) below.
 
 ---
 
@@ -52,7 +52,9 @@ Raw files are **not** stored in this repo (over 1 GB in total).
 london-housing-excel-analysis/
 ├── README.md
 ├── data/
-│   └── README.md            how to get the raw data (raw files are git-ignored)
+│   ├── README.md            how to get the raw data (raw files are git-ignored)
+│   └── reference/
+│       └── dim_borough.csv  borough names, ONS codes, Inner/Outer London
 ├── docs/
 │   ├── 01_business_framing.md
 │   ├── data_dictionary.md
@@ -75,7 +77,7 @@ M code and DAX are saved as text files because GitHub can't preview `.xlsx`. Thi
 | 1 | Business framing, data dictionary, repo setup | done |
 | 2 | Power Query: load and combine yearly files, filter London | done |
 | 3 | Power Query: cleaning, data quality log | done |
-| 4 | Dimension tables and data model (star schema) | |
+| 4 | Dimension tables and data model (star schema) | done |
 | 5 | DAX measures | |
 | 6 | Formula-based analysis (dynamic arrays, LET) | |
 | 7 | Affordability analysis and mortgage what-if | |
