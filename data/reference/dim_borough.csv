@@ -1,0 +1,34 @@
+district,borough_name,ons_code,inner_outer
+CITY OF LONDON,City of London,E09000001,Inner London
+BARKING AND DAGENHAM,Barking and Dagenham,E09000002,Outer London
+BARNET,Barnet,E09000003,Outer London
+BEXLEY,Bexley,E09000004,Outer London
+BRENT,Brent,E09000005,Outer London
+BROMLEY,Bromley,E09000006,Outer London
+CAMDEN,Camden,E09000007,Inner London
+CROYDON,Croydon,E09000008,Outer London
+EALING,Ealing,E09000009,Outer London
+ENFIELD,Enfield,E09000010,Outer London
+GREENWICH,Greenwich,E09000011,Outer London
+HACKNEY,Hackney,E09000012,Inner London
+HAMMERSMITH AND FULHAM,Hammersmith and Fulham,E09000013,Inner London
+HARINGEY,Haringey,E09000014,Inner London
+HARROW,Harrow,E09000015,Outer London
+HAVERING,Havering,E09000016,Outer London
+HILLINGDON,Hillingdon,E09000017,Outer London
+HOUNSLOW,Hounslow,E09000018,Outer London
+ISLINGTON,Islington,E09000019,Inner London
+KENSINGTON AND CHELSEA,Kensington and Chelsea,E09000020,Inner London
+KINGSTON UPON THAMES,Kingston upon Thames,E09000021,Outer London
+LAMBETH,Lambeth,E09000022,Inner London
+LEWISHAM,Lewisham,E09000023,Inner London
+MERTON,Merton,E09000024,Outer London
+NEWHAM,Newham,E09000025,Inner London
+REDBRIDGE,Redbridge,E09000026,Outer London
+RICHMOND UPON THAMES,Richmond upon Thames,E09000027,Outer London
+SOUTHWARK,Southwark,E09000028,Inner London
+SUTTON,Sutton,E09000029,Outer London
+TOWER HAMLETS,Tower Hamlets,E09000030,Inner London
+WALTHAM FOREST,Waltham Forest,E09000031,Outer London
+WANDSWORTH,Wandsworth,E09000032,Inner London
+CITY OF WESTMINSTER,Westminster,E09000033,Inner London
