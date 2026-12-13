@@ -1,7 +1,8 @@
 # Data quality log
 
 How many London rows each cleaning rule removes.
-Numbers come from `tbl_chk_monthly` on the `Checks` sheet (Power Query `chk_monthly`), refreshed on: _date_
+Numbers come from `tbl_chk_monthly` on the `Checks` sheet (Power Query `chk_monthly`), refreshed on: 12/12/2026.
+Source data: Price Paid Data release of 28 Oct 2026 (data to Sep 2026), downloaded on 08 Nov 2026.
 
 Rules are applied in this order, and each row is counted under the **first** rule it breaks (see D-15).
 
@@ -9,12 +10,12 @@ Rules are applied in this order, and each row is counted under the **first** rul
 
 | Step | Rule | Decision | Rows | % of London rows |
 |---|---|---|---:|---:|
-| | All London rows in the source files | | _ | 100.0% |
-| 1 | Transfer date outside Jan 2016 to Jul 2026 | D-03 | _ | _ |
-| 2 | PPD category B | D-04 | _ | _ |
-| 3 | Property type O (Other) | D-05 | _ | _ |
-| 4 | Price below £10,000 | D-14 | _ | _ |
-| | **Included in analysis** | | **_** | **_** |
+| | All London rows in the source files | | 1,185,891 | 100.0% |
+| 1 | Transfer date outside Jan 2016 to Jul 2026 | D-03 | 6,558 | 0.6% |
+| 2 | PPD category B | D-04 | 236,440 | 19.9% |
+| 3 | Property type O (Other) | D-05 | 0 | 0.0% |
+| 4 | Price below £10,000 | D-14 | 8 | 0.0% |
+| | **Included in analysis** | | **942,885** | **79.5%** |
 
 ![Data quality waterfall](../images/day03_dq_waterfall.png)
 
@@ -22,11 +23,12 @@ Rules are applied in this order, and each row is counted under the **first** rul
 
 | Column | Check | Result |
 |---|---|---|
-| `price` | Min / max |£10,000 / £90,000,000|
+| | `price` | Min / max in `stg_sales` (before cleaning) | £1 / £793,020,000 |
+| `price` | Min / max in `fact_sales` (after cleaning) | £10,000 / £90,000,000 |
 | `postcode` | Empty values | 4,574 (0.4%) |
 | `property_type` | Distinct values | 5 in stg_sales, 4 in fact_sales |
 | `district` | Distinct values | 33 |
-| `transfer_date` 
+| | `transfer_date` | Min / max | 01/01/2016 / 30/09/2026 | 
 
 ## Observations
 
@@ -35,6 +37,7 @@ Rules are applied in this order, and each row is counted under the **first** rul
 - The property type O step removes 0 rows: all type O sales are category B, so they are excluded one step earlier.
 - The £10,000 threshold removes only 8 rows.
 - Aug and Sep 2026 (6,558 rows) were excluded because of the registration lag (D-03).
+- The registration lag turned out to be longer than 2 months, so 2026 volume is provisional (D-27).
 
 ## Not checked yet
 
