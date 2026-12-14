@@ -39,6 +39,29 @@ Rules are applied in this order, and each row is counted under the **first** rul
 - Aug and Sep 2026 (6,558 rows) were excluded because of the registration lag (D-03).
 - The registration lag turned out to be longer than 2 months, so 2026 volume is provisional (D-27).
 
+## Sensitivity check: what if category B were included? (Day 5)
+
+Same rules for both groups (period, no type O, minimum price). Source: `chk_sensitivity_b`.
+
+| Year | Median price, A only | Median price, A + B | Difference |
+year  |	sales_a	  sales_a_b  median_a	median_a_b	median_diff_pct
+2016  |	103376 |    116773	 442000	  	 435000      -1.58%
+2017  |	93405 |	    108483	465000	     455000	     -2.15%
+2018  |	87503 |     102806	467500	     455000	     -2.67
+2019  |	83830 |      99745	475000	     460000	     -3.16%
+2020  |	78010 |      91419	497531	     485000	     -2.52%
+2021  |	115819 |    136020	510000	     495000	     -2.94%
+2022  |	99568 |     115870	525000	     515000	     -1.90%
+2023  |	76390 |     90738	525000	     510000	     -2.86%
+2024  |	83978 |     100584	530000	     510000	     -3.77%
+2025  |	87083 |     104413	530000	     510000	     -3.77%
+2026  |	33923	    39999	513350	     496000	     -3.38%
+
+
+Conclusion: Including category B changes the median by less than 4% in every year, so excluding it (D-04) does not change the conclusions
+
 ## Not checked yet
 
 - Duplicate `transaction_id`: planned in the Data Model on Day 4 (D-17).
+- Duplicate transaction_id: checked on Day 4 with chk_duplicates, 0 duplicates.
+

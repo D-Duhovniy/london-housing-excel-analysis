@@ -3,7 +3,7 @@
 Analysis of residential property sales in London using HM Land Registry Price Paid Data.
 Built in Excel only: Power Query for ETL, Data Model (Power Pivot) with DAX measures, modern formulas (XLOOKUP, LET, dynamic arrays), what-if analysis and an interactive dashboard.
 
-> Status: **in progress** (Day 4 of 10). See the [progress log](#progress-log) below.
+> Status: **in progress** (Day 5 of 10). See the [progress log](#progress-log) below.
 
 ---
 
@@ -78,7 +78,7 @@ M code and DAX are saved as text files because GitHub can't preview `.xlsx`. Thi
 | 2 | Power Query: load and combine yearly files, filter London | done |
 | 3 | Power Query: cleaning, data quality log | done |
 | 4 | Dimension tables and data model (star schema) | done |
-| 5 | DAX measures | |
+| 5 | DAX measures | done |
 | 6 | Formula-based analysis (dynamic arrays, LET) | |
 | 7 | Affordability analysis and mortgage what-if | |
 | 8 | Pivot analysis and charts | |
