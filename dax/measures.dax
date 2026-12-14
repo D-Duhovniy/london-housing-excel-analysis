@@ -1,22 +1,133 @@
 // DAX measures in the Data Model
-// Created in Excel: Power Pivot > Measures > New Measure
+// Created in Excel: Power Pivot > Measures > New Measure,
+// or in the calculation area under fact_sales in the Power Pivot window.
 // All measures live in the fact_sales table.
 
-// ---------------------------------------------------------------
-// Base measures (Day 4)
-// ---------------------------------------------------------------
+// ===============================================================
+// 1. Base measures
+// ===============================================================
 
-// Number of included sales in the current filter context
+// Number of included sales in the current filter context (Day 4)
+// Format: whole number, thousands separator
 Sales Count :=
 COUNTROWS ( fact_sales )
 
-// ---------------------------------------------------------------
-// Model checks (Day 4). Shown on the Checks sheet with CUBEVALUE.
-// ---------------------------------------------------------------
+// Sum of all sale prices. Proxy for the commission pool of an estate agency.
+// Format: currency £, 0 decimals
+Total Value :=
+SUM ( fact_sales[price] )
+
+// Mean price. Shown only next to the median, to show how skewed prices are.
+// DIVIDE returns BLANK instead of an error when the denominator is 0.
+// Format: currency £, 0 decimals
+Average Price :=
+DIVIDE ( [Total Value], [Sales Count] )
+
+// Main price KPI (D-06)
+// Format: currency £, 0 decimals
+Median Price :=
+MEDIAN ( fact_sales[price] )
+
+// How much the mean is pulled up by expensive sales. 1.00 = no skew.
+// Format: decimal, 2 decimals
+Mean to Median Ratio :=
+DIVIDE ( [Average Price], [Median Price] )
+
+// ===============================================================
+// 2. CALCULATE: changing the filter context
+// ===============================================================
+
+// Share of all London sales in the current selection.
+// ALL ( dim_borough ) removes any borough filter for the denominator,
+// so each borough is compared with the whole of London.
+// Format: percentage, 1 decimal
+Share of London Sales % :=
+DIVIDE (
+    [Sales Count],
+    CALCULATE ( [Sales Count], ALL ( dim_borough ) )
+)
+
+// Median price compared with the London median for the same period and property type.
+// +10% = 10% more expensive than London as a whole.
+// Format: percentage, 1 decimal
+Median Price vs London % :=
+VAR BoroughMedian = [Median Price]
+VAR LondonMedian = CALCULATE ( [Median Price], ALL ( dim_borough ) )
+RETURN
+    DIVIDE ( BoroughMedian, LondonMedian ) - 1
+
+// Share of flats in the sales of the current selection (Q3).
+// Use it without property type on rows/columns: CALCULATE replaces
+// the filter on property_group, so under a "House" row it would not make sense.
+// Format: percentage, 1 decimal
+Flat Share % :=
+DIVIDE (
+    CALCULATE ( [Sales Count], dim_property_type[property_group] = "Flat" ),
+    [Sales Count]
+)
+
+// ===============================================================
+// 3. Time intelligence (year over year)
+// ===============================================================
+// Data ends on 31 Jul 2026, but the calendar runs to 31 Dec 2026 (D-21).
+// A plain SAMEPERIODLASTYEAR would compare Jan-Jul 2026 with ALL of 2025.
+// So the dates are first limited to is_in_period, and only then shifted
+// back one year: 2026 is compared with Jan-Jul 2025 (like-for-like, D-23).
+
+// Format: whole number, thousands separator
+Sales Count PY :=
+CALCULATE (
+    [Sales Count],
+    SAMEPERIODLASTYEAR (
+        CALCULATETABLE ( VALUES ( dim_date[date] ), dim_date[is_in_period] = TRUE () )
+    )
+)
+
+// Format: percentage, 1 decimal
+Sales Count YoY % :=
+DIVIDE ( [Sales Count] - [Sales Count PY], [Sales Count PY] )
+
+// Format: currency £, 0 decimals
+Median Price PY :=
+CALCULATE (
+    [Median Price],
+    SAMEPERIODLASTYEAR (
+        CALCULATETABLE ( VALUES ( dim_date[date] ), dim_date[is_in_period] = TRUE () )
+    )
+)
+
+// Format: percentage, 1 decimal
+Median Price YoY % :=
+DIVIDE ( [Median Price] - [Median Price PY], [Median Price PY] )
+
+// ===============================================================
+// 4. New-build premium (Q4)
+// ===============================================================
+// Read it per property type. At total level it mixes property types:
+// most new builds in London are flats (D-25).
+// If a cell has no new builds (or no established sales), return BLANK.
+// Without the IF, DIVIDE gives BLANK and BLANK - 1 = -1, so the cell
+// would show a fake -100%.
+
+// Format: percentage, 1 decimal
+New Build Premium % :=
+VAR NewBuildMedian =
+    CALCULATE ( [Median Price], dim_new_build[is_new_build] = "Y" )
+VAR EstablishedMedian =
+    CALCULATE ( [Median Price], dim_new_build[is_new_build] = "N" )
+RETURN
+    IF (
+        ISBLANK ( NewBuildMedian ) || ISBLANK ( EstablishedMedian ),
+        BLANK (),
+        DIVIDE ( NewBuildMedian, EstablishedMedian ) - 1
+    )
+
+// ===============================================================
+// 5. Model checks (Day 4). Shown on the Checks sheet with CUBEVALUE.
+// "+ 0" turns BLANK (empty result) into 0, so a check never passes on an empty cell.
+// ===============================================================
 
 // Sales whose district has no match in dim_borough. Must be 0.
-// RELATED looks up the borough row for each sale; blank = no match.
-// "+ 0" turns BLANK (empty result) into 0, so the check never passes on an empty cell.
 Unmatched Borough Rows :=
 COUNTROWS (
     FILTER ( fact_sales, ISBLANK ( RELATED ( dim_borough[ons_code] ) ) )
