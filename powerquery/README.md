@@ -18,7 +18,8 @@ Settings (named cells)
        │
        ├──► fact_sales ───────► Data Model
        ├──► chk_monthly ──────► Checks sheet
-       └──► chk_duplicates ───► Checks sheet (manual refresh only)
+       ├──► chk_duplicates ───► Checks sheet (manual refresh only)
+       └──► chk_sensitivity_b ► Checks sheet (manual refresh only)
 
   dim_property_type, dim_new_build, dim_tenure (typed in M) ──► Data Model
 ```
@@ -41,6 +42,7 @@ Settings (named cells)
 | `dim_date` | Dimension | Calendar, full years 2016 to 2026 | Data Model (marked as Date Table) |
 | `chk_monthly` | Check | Row counts by month, category, record status and dq reason | Table on `Checks` sheet |
 | `chk_duplicates` | Check | Duplicate `transaction_id` among included rows | Table on `Checks` sheet, not in Refresh All |
+| `chk_sensitivity_b` | Check | Yearly median price with and without category B | Table on `Checks` sheet, not in Refresh All |
 
 ## Flag first, filter after
 
